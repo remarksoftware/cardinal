@@ -36,6 +36,8 @@ Currently only supports [TypeScript] (via the `--typescript` flag).
 
 - `--typescript [<tsc_flag>...]` - Builds your code using the [TypeScript] compiler. May optionally take any number of [TypeScript compiler options](https://www.typescriptlang.org/docs/handbook/compiler-options.html).
 
+Builds use the native TypeScript 7 compiler, installed as `@typescript/native`. TypeScript 7 has no compiler API yet, so the `typescript` package stays on TypeScript 6 for ts-jest, typescript-eslint, and anything else that imports `typescript`. Both packages ship a `tsc` executable, and which one lands on your `PATH` depends on how your package manager lays out `node_modules`. To type-check with TypeScript 7, run `remark-cardinal build --typescript --noEmit`.
+
 ### format
 
 `format` formats your code using [Prettier].

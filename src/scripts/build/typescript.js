@@ -22,7 +22,7 @@ const config = shouldUseCardinalConfig
   : [];
 
 const result = spawn.sync(
-  resolveBin('typescript', { executable: 'tsc' }),
+  resolveBin('@typescript/native', { executable: 'tsc' }),
   [...config].concat(tscArgs),
   {
     stdio: 'inherit',
